@@ -1,0 +1,11 @@
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.22;background:repeating-linear-gradient(0deg,#0000 0 2px,#8a7d6a 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#8a7d6a 2px 3px)}
+.cap h3,.tale h3,h3{font-family:"Playfair Display",serif!important;font-style:italic}
+.cap p,.info p,.tale p,body>p,li{font-family:"Cormorant Garamond",serif!important;font-size:21px!important;font-weight:500}
+.story .year{font-size:clamp(20px,3.4vw,46px)!important;line-height:1.1}
+.shot::after{content:"";position:absolute;inset:-7px;border:3px dashed #8E1B3A;outline:6px solid #e9dcc3;border-radius:6px;pointer-events:none}
+.hello{height:100svh!important;min-height:560px!important}
+.cut{position:relative;height:34px;margin:8px 0;border-top:3px dashed #8E1B3A;top:16px}.cut::before{content:"✂";position:absolute;left:0;top:-22px;font-size:32px;color:#8E1B3A;transition:left 2.2s ease}.cut.on::before{left:calc(100% - 34px)}
+.weave{height:22px;background:repeating-linear-gradient(45deg,#1C2FD0 0 8px,#FFC20E 8px 16px,#D22B66 16px 24px);clip-path:inset(0 100% 0 0);transition:clip-path 1.6s}.weave.on{clip-path:inset(0)}
+.atelier{padding:8svh 20px;text-align:center;color:#17161A}.atelier h2{font-family:"Dela Gothic One";color:#8E1B3A;margin:0}.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px}.pick button{font:700 18px "Cormorant Garamond",serif;padding:8px 18px;border:2px dashed #8E1B3A;background:#f6ecd8;color:#17161A;cursor:pointer}.pick [aria-pressed=true]{background:#8E1B3A;color:#fff}#dress{height:min(60svh,480px);max-width:100%}
+.g{columns:2 260px;column-gap:34px;padding:20px 6px}.g img,.g video{box-sizing:border-box;border:12px solid #e9dcc3;outline:3px dashed #8E1B3A;outline-offset:-8px;box-shadow:4px 8px 0 #1C2FD033;transform:rotate(-1.6deg)}.g img:nth-child(even){rotate:3deg;border-color:#c9d3e8}.g img:nth-child(3n){border-color:#efd0d8}
+h1.painted{position:relative;background:none!important;animation:none!important}h1 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}h1{isolation:isolate}

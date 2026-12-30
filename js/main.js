@@ -159,7 +159,7 @@ function hello() {
 let width = 0;
 function build() {
   width = root.clientWidth; Paint.clear(); Crew.reset(); easel = null; Paint.resize(); Brushes.resize();
-  hero(); work(); story(); play(); hello();
+  hero(); work(); story(); hello();
   Crew.hire('wide', 1); Crew.hire('pencil', 3); Crew.hire('brush', SITE.brushes - 1); swarmed = false;
   Crew.tasks.filter(t => t.redo).forEach(t => Crew.instant(t)); count();
 }
