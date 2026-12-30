@@ -18,5 +18,26 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;mix
 .flow>div:nth-of-type(even){background-color:#c5d5f2}.flow>div:nth-of-type(3n){background-color:#f8dc8c}.flow.on>div{opacity:1;translate:0}
 .atelier{position:relative;z-index:2;padding:8svh 20px;text-align:center;color:#17161A}.atelier h2{font-family:"Dela Gothic One";color:#8E1B3A;margin:0}.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px}.pick button{font:700 18px "Cormorant Garamond",serif;padding:8px 18px;border:2px dashed #8E1B3A;background:#f6ecd8;color:#17161A;cursor:pointer}.pick [aria-pressed=true]{background:#8E1B3A;color:#fff}.pick .dot{width:40px;height:40px;padding:0;border-radius:50%}.pick .dot[aria-pressed=true]{outline:4px solid #8E1B3A;outline-offset:2px}#dc{width:min(380px,92vw);touch-action:none;cursor:crosshair;background:#fff;border:12px solid #e9dcc3}
 h2+*{}body>h2{font:700 clamp(32px,6vw,48px) "Dancing Script",cursive;color:#A81C10}
-h1.painted{background:none!important;animation:none!important;color:transparent!important;position:relative;padding:0!important}h1 canvas{position:absolute;left:0;top:0}
-.snip{position:relative;height:44px;margin:14px 0}.snip i{position:absolute;top:21px;right:0;border-top:3px dashed #8E1B3A}.snip svg{position:absolute;top:2px;width:56px;height:40px;fill:none;stroke:#8E1B3A;stroke-width:3;stroke-linecap:round}.snip g{transform-origin:28px 20px}
+h1.painted{position:relative}h1 canvas{display:block;max-width:100%}
+.snip{position:relative;height:44px;margin:14px 0}.snip i{position:absolute;top:21px;right:0;border-top:3px dashed #8E1B3A}.snip svg{position:absolute;top:2px;width:56px;height:40px;fill:none;stroke:#8E1B3A;stroke-width:3;stroke-linecap:round}.snip g{transform-origin:28px 20px}#paint-me[hidden]{display:none!important}
+
+/* fabric patches on project and experience pages */
+.patch{--cloth:#f3c9d3;position:relative;margin:26px 0;padding:38px clamp(26px,5vw,52px);color:#17161A;border-radius:22px;
+  background:var(--cloth) repeating-linear-gradient(45deg,#fff0 0 5px,#fff6 5px 7px);box-shadow:5px 8px 0 #0002}
+.patch::before{content:"";position:absolute;inset:11px;border:2px dashed #8E1B3A;border-radius:14px;pointer-events:none}
+.patch>*{position:relative;margin:0 0 14px}.patch>:last-child{margin-bottom:0}
+.patch h3{font-size:clamp(32px,5.5vw,48px);line-height:1.2;margin-bottom:18px;color:#5b1730}
+.patch h2{font:700 clamp(34px,6vw,54px)/1.2 "Dancing Script",cursive;color:#8E1B3A}
+.patch p{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500}
+.patch li{font-size:22px!important}.patch ul{padding-left:22px}
+.patch:nth-of-type(4n+2){--cloth:#c5d5f2}.patch:nth-of-type(4n+3){--cloth:#f8dc8c}.patch:nth-of-type(4n){--cloth:#c9e4c5}
+.patch.intro{--cloth:#e9dcc3;text-align:center}
+.patch.tagline{text-align:center;font-style:italic}
+
+/* home page: centre About, Skills and Education */
+.block:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:1200px;margin-inline:auto}
+.block>h2,.block>p,.block>.flow{flex:0 0 100%;text-align:center}
+.block>h2 .paint{margin-inline:auto}
+.block>.info{flex:1 1 280px;max-width:460px;min-width:0}
+.block>img.info{align-self:center;height:auto}
+#skills>.info{flex-basis:400px;max-width:500px}

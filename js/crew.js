@@ -146,7 +146,7 @@ function update(dt) {
   }
   for (const a of agents) {
     const off = a.task && !a.task.swarm && (a.task.bottom < top || a.task.top > top + vh);
-    a.update(dt, state.speed * (off ? 3.5 : 1));
+    a.update(dt, state.speed * (off ? 3.5 : a.task?.pace || 1));
   }
   for (let i = agents.length - 1; i >= 0; i--) if (agents[i].temp && agents[i].state === 'idle' && agents[i].wait < -3) agents.splice(i, 1);
   state.activity += (Math.min(1, state.press / 6) - state.activity) * Math.min(1, dt * 10);
