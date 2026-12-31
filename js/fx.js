@@ -18,9 +18,3 @@ const press=(q,v)=>$(q+' button').forEach(b=>b.setAttribute('aria-pressed',b===v
 $('#shape button').forEach(b=>b.onclick=()=>{s=b.textContent;press('#shape',b);draw()});$('#ink button').forEach(b=>b.onclick=()=>{col=b.dataset.c;press('#ink',b)});
 id('dclear').onclick=()=>{k.clearRect(0,0,400,640);draw()};id('dsave').onclick=()=>{const a=document.createElement('a');a.download='my-dress.png';a.href=C.toDataURL();a.click()};
 press('#shape',$('#shape button')[0]);press('#ink',$('#ink button')[0]);draw()})();
-/* falling cards, same motion as the Education flow chart */
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const fall=(el,delay,from)=>el.animate([{opacity:from,translate:'0 -70px'},{opacity:1,translate:'0 0'}],{duration:700,delay,easing:'cubic-bezier(.3,1.6,.6,1)',fill:'backwards'});
-const io=new IntersectionObserver(list=>list.filter(e=>e.isIntersecting).forEach((e,i)=>{const el=e.target;io.unobserve(el);el.style.opacity='';el.anim=fall(el,i*350,0)}),{threshold:.12});
-document.querySelectorAll('#about .info, body>.patch, #story .tale').forEach(el=>{el.style.opacity=0;io.observe(el);
-el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!el.style.opacity&&el.anim?.playState!=='running')el.anim=fall(el,0,.3)})})})();
