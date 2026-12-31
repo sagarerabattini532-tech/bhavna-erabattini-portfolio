@@ -146,7 +146,7 @@ function play() {
   easel = { pg, ...f };
 }
 function hello() {
-  const el = $('#hello'), pg = pages.hello = new Paint.Painting(el, C.yellow), plan = sunsetPlan(pg.w, pg.h), pace = pg.pace = SITE.endPace, keep = [...$$('.paint', el), ...$$('.wash', el)].map(e => at(pg, e)), size = () => innerWidth < 760 ? 4 : 7;
+  const el = $('#hello'), pg = pages.hello = new Paint.Painting(el, C.yellow), plan = sunsetPlan(pg.w, pg.h), pace = pg.pace = SITE.endPace, keep = [...$$('.paint', el), ...$$('.wash', el)].map(e => at(pg, e)), size = () => innerWidth < 760 ? 6 : 12;
   const lay = (name, list, n, speed, needs) => split(list, n).map((p, i) => { const ys = p.map(q => q.pts[0][1]); return job(pg, `sunset-${name}${i}`, Math.min(...ys), Math.max(...ys) + 20, { needs, order: 0, x: pg.x + p[0].pts[0][0], swarm: true, steps: p.map(q => S.stroke(pg, q.pts, q.o, speed)) }); });
   // leave room for the words
   plan.top = plan.top.filter(q => !q.pts.some(([x, y]) => keep.some(b => x > b.x - 26 && x < b.x + b.w + 26 && y > b.y - 14 && y < b.y + b.h + 14)));
@@ -243,7 +243,7 @@ let last = performance.now();
 function frame(t) {
   const dt = Math.min(.05, Math.max(.001, (t - last) / 1000)); last = t;
   drive(dt); Crew.update(dt); minePaint(dt);
-  if (!swarmed && !Crew.state.still && Crew.tasks.some(j => j.swarm && !j.done && j.top < scrollY + innerHeight * .9)) { swarmed = true; Crew.hire('brush', innerWidth < 760 ? 3 : SITE.swarm, { temp: true }); }
+  if (!swarmed && !Crew.state.still && Crew.tasks.some(j => j.swarm && !j.done && j.top < scrollY + innerHeight * .9)) { swarmed = true; Crew.hire('brush', innerWidth < 760 ? 5 : SITE.swarm, { temp: true }); }
   Paint.render(); const list = Crew.agents.filter(a => a.seen).map(a => ({ ...a, y: a.y - scrollY })); if (mine.on) list.push({ ...mine, y: mine.y - scrollY });
   list.sort((a, b) => a.y - b.y); Brushes.draw(list); Sound.update(Crew.state.activity, t / 1000); header(); requestAnimationFrame(frame);
 }
