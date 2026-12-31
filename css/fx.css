@@ -41,3 +41,63 @@ h1.painted{position:relative}h1 canvas{display:block;max-width:100%}
 .block>.info{flex:1 1 280px;max-width:460px;min-width:0}
 .block>img.info{align-self:center;height:auto}
 #skills>.info{flex-basis:400px;max-width:500px}
+
+/* readable labels over the blue paint */
+.piece .cap.wash,#work p.wash{-webkit-mask:none!important;mask:none!important;opacity:1!important;visibility:visible!important;position:relative;z-index:5;color:#17161A!important;background:#f8efdc;border-radius:10px;outline:2px dashed #8E1B3A;outline-offset:-6px;box-shadow:4px 6px 0 #0003}
+.piece .cap.wash{margin-top:14px;padding:16px 18px;min-height:0}
+.piece .cap p{color:#17161A!important;font-weight:700}
+#work p.wash{padding:18px 22px;max-width:min(360px,100%);box-sizing:border-box;justify-self:start;font-size:clamp(18px,1.8vw,22px)}
+
+/* caption always sits on a solid patch, above the blue paint */
+#work .piece .cap{position:relative;z-index:5;background:#f8efdc!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;padding:16px 18px;margin-top:14px;height:auto;overflow:visible}
+#work .piece .cap p{color:#17161A!important;opacity:1!important}
+
+/* phone layout */
+@media (max-width:820px){
+  .hero h1{display:flex!important;justify-content:center!important;padding:90px var(--edge) 0!important;font-size:16.5vw!important;line-height:1;height:calc(90px + 108vw)!important;white-space:nowrap}
+  .hero h1 .paint:last-child{position:static!important}
+  .portrait{top:calc(90px + 15vw)!important}
+  .sun{top:calc(90px + 30vw)!important}
+  .hero-left,.hero-right,.hero-right a{overflow-wrap:anywhere}
+
+  #work .piece{padding:10px 6px}
+  #work .piece .cap{padding:14px 14px 16px!important;min-height:0!important;margin-top:16px;text-align:center}
+  #work .piece .cap div{display:block}
+  #work .piece .cap h3{font-size:23px!important;line-height:1.25;margin:0}
+  #work .piece .cap p{font-size:18px!important;line-height:1.35;margin:6px 0 0;max-width:none}
+
+  .block{padding-left:16px!important;padding-right:16px!important}
+  .block>.info{flex:0 0 100%!important;max-width:100%!important;box-sizing:border-box;padding:24px 20px!important;rotate:0deg!important;overflow-wrap:break-word}
+  .info p,body>p,li,.patch p{font-size:18px!important;line-height:1.45}
+  .patch{box-sizing:border-box;max-width:100%;padding-left:20px!important;padding-right:20px!important;overflow-wrap:break-word}
+  .patch h3{font-size:26px!important;line-height:1.2}
+}
+
+/* phone menu and name */
+@media (max-width:820px){
+  .bar{flex-direction:column!important;align-items:stretch!important;gap:14px;padding:10px 8px!important}
+  .bar .name{align-self:center;white-space:nowrap;margin:0!important;padding:6px 14px!important;background:#fff;font-size:16px}
+  .bar nav,.bar.moved nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 14px!important;margin:0!important;padding:8px!important;background:#fff;color:#17161A;border-radius:12px;box-shadow:0 2px 8px #0002;font-size:14px}
+  .bar nav a:nth-child(n){display:inline-block!important;padding:3px 0}
+  .bar .name{color:#17161A;border-radius:12px;box-shadow:0 2px 8px #0002}
+  .hero h1{padding-top:136px!important;height:calc(136px + 108vw)!important}
+  .portrait{top:calc(136px + 15vw)!important}
+  .sun{top:calc(136px + 8vw)!important}
+}
+
+/* ===== phone layout (final overrides) ===== */
+@media (max-width:820px){
+  /* name on one line */
+  .hero h1{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:0;font-size:min(15vw,96px)!important;letter-spacing:-.02em;white-space:nowrap}
+  .hero h1 .paint,.hero h1 .paint:last-child{position:static!important;flex:0 0 auto;display:block}
+  /* menu: name on top, links in a tidy grid */
+  .bar{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:10px 12px!important;left:0;right:0;box-sizing:border-box}
+  .bar .name,.bar.moved .name{margin:0!important;padding:6px 14px!important;background:#fff;color:#17161A;border-radius:10px}
+  .bar nav,.bar.moved nav{display:grid!important;grid-template-columns:repeat(4,auto);justify-content:space-evenly;width:100%;box-sizing:border-box;gap:4px 6px!important;font-size:14px}
+  .bar nav a:nth-child(n){white-space:nowrap;text-align:center;padding:4px 2px}
+  /* project captions */
+  #work .piece .cap{display:block;width:100%;box-sizing:border-box;min-height:0;text-align:center;padding:14px 12px}
+  #work .piece .cap div{display:block}
+  #work .piece .cap h3{font-size:24px}
+  #work .piece .cap p{font-size:18px!important;line-height:1.35;max-width:none;margin:6px 0 0;overflow-wrap:break-word}
+}
