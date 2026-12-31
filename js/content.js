@@ -3,7 +3,7 @@
    ===================================================================== */
 window.SITE={email:'mailto:bhavnaerabattini@gmail.com',phone:'tel:+918828628011',brushes:12,swarm:10,
   /* painting speed per section: 1 is the old speed, smaller is slower */
-  heroPace:.65, endPace:1};
+  heroPace:.65, endPace:.6};
 /* Tubes of paint. Each letter or stroke is loaded with three of these. */
 window.PAINT = {
   canvas: '#F1F2F0', blue: '#1C2FD0', blueLight: '#3E63FF', blueDeep: '#101A86',
