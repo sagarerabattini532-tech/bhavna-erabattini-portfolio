@@ -19,7 +19,7 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;mix
 .atelier{position:relative;z-index:2;padding:8svh 20px;text-align:center;color:#17161A}.atelier h2{font-family:"Dela Gothic One";color:#8E1B3A;margin:0}.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px}.pick button{font:700 18px "Cormorant Garamond",serif;padding:8px 18px;border:2px dashed #8E1B3A;background:#f6ecd8;color:#17161A;cursor:pointer}.pick [aria-pressed=true]{background:#8E1B3A;color:#fff}.pick .dot{width:40px;height:40px;padding:0;border-radius:50%}.pick .dot[aria-pressed=true]{outline:4px solid #8E1B3A;outline-offset:2px}#dc{width:min(380px,92vw);touch-action:none;cursor:crosshair;background:#fff;border:12px solid #e9dcc3}
 h2+*{}body>h2{font:700 clamp(32px,6vw,48px) "Dancing Script",cursive;color:#A81C10}
 h1.painted{position:relative}h1 canvas{display:block;max-width:100%}
-.snip{position:relative;height:44px;margin:14px 0}.snip i{position:absolute;top:21px;right:0;border-top:3px dashed #8E1B3A}.snip svg{position:absolute;top:2px;width:56px;height:40px;fill:none;stroke:#8E1B3A;stroke-width:3;stroke-linecap:round}.snip g{transform-origin:28px 20px}#paint-me[hidden]{display:none!important}
+.snip{position:relative;height:44px;margin:14px 0}.snip i{position:absolute;top:21px;right:0;border-top:3px dashed #8E1B3A}.snip svg{position:absolute;top:2px;width:56px;height:40px;fill:none;stroke:#8E1B3A;stroke-width:3;stroke-linecap:round}.snip g{transform-origin:30px 20px}#paint-me[hidden]{display:none!important}
 
 /* fabric patches on project and experience pages */
 .patch{--cloth:#f3c9d3;position:relative;margin:26px 0;padding:38px clamp(26px,5vw,52px);color:#17161A;border-radius:22px;
