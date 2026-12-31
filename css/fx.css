@@ -107,5 +107,9 @@ h1.painted{position:relative}h1 canvas{display:block;max-width:100%}
 .patch::before{display:none}
 .patch:nth-of-type(4n+2){border-radius:6px 44px;rotate:1deg}.patch:nth-of-type(4n+3){border-radius:50px 50px 10px 10px;rotate:-1deg}.patch:nth-of-type(4n){border-radius:12px 12px 60px 60px}
 .patch h3{font-size:32px;color:#17161A}
-.patch,#about .info{transition:translate .3s,scale .3s}
-.patch:hover,#about .info:hover{translate:0 -10px;scale:1.02}
+
+/* project captions: title and line centred, patch level with the picture frame */
+#work .piece .cap{margin:14px -7px 0!important;padding:18px 16px;text-align:center}
+#work .piece .cap div{display:block;text-align:center}
+#work .piece .cap h3,#work .piece .cap p{text-align:center;margin-left:auto;margin-right:auto}
+#work .piece .cap p{max-width:44ch;margin-top:8px}

@@ -18,3 +18,9 @@ const press=(q,v)=>$(q+' button').forEach(b=>b.setAttribute('aria-pressed',b===v
 $('#shape button').forEach(b=>b.onclick=()=>{s=b.textContent;press('#shape',b);draw()});$('#ink button').forEach(b=>b.onclick=()=>{col=b.dataset.c;press('#ink',b)});
 id('dclear').onclick=()=>{k.clearRect(0,0,400,640);draw()};id('dsave').onclick=()=>{const a=document.createElement('a');a.download='my-dress.png';a.href=C.toDataURL();a.click()};
 press('#shape',$('#shape button')[0]);press('#ink',$('#ink button')[0]);draw()})();
+
+/* Education cards pop up once on scroll */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(list=>list.filter(e=>e.isIntersecting).forEach((e,i)=>{const el=e.target;io.unobserve(el);el.style.opacity='';
+el.animate([{opacity:0,scale:.7,translate:'0 60px'},{opacity:1,scale:1.04,translate:'0 -8px',offset:.7},{opacity:1,scale:1,translate:'0 0'}],{duration:750,delay:i*150,easing:'ease-out',fill:'backwards'})}),{threshold:.12});
+document.querySelectorAll('#education .info').forEach(el=>{el.style.opacity=0;io.observe(el)})})();

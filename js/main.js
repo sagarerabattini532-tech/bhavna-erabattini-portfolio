@@ -146,7 +146,7 @@ function play() {
   easel = { pg, ...f };
 }
 function hello() {
-  const el = $('#hello'), pg = pages.hello = new Paint.Painting(el, C.yellow), plan = sunsetPlan(pg.w, pg.h), pace = pg.pace = SITE.endPace, keep = [...$$('.paint', el), ...$$('.wash', el)].map(e => at(pg, e)), size = () => innerWidth < 760 ? 3 : 4;
+  const el = $('#hello'), pg = pages.hello = new Paint.Painting(el, C.yellow), plan = sunsetPlan(pg.w, pg.h), pace = pg.pace = SITE.endPace, keep = [...$$('.paint', el), ...$$('.wash', el)].map(e => at(pg, e)), size = () => innerWidth < 760 ? 4 : 7;
   const lay = (name, list, n, speed, needs) => split(list, n).map((p, i) => { const ys = p.map(q => q.pts[0][1]); return job(pg, `sunset-${name}${i}`, Math.min(...ys), Math.max(...ys) + 20, { needs, order: 0, x: pg.x + p[0].pts[0][0], swarm: true, steps: p.map(q => S.stroke(pg, q.pts, q.o, speed)) }); });
   // leave room for the words
   plan.top = plan.top.filter(q => !q.pts.some(([x, y]) => keep.some(b => x > b.x - 26 && x < b.x + b.w + 26 && y > b.y - 14 && y < b.y + b.h + 14)));
