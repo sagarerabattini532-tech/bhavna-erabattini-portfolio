@@ -102,11 +102,12 @@ function hero() {
   const rays = [], N = 26; for (let i = 0; i < N; i++) { const a = i / N * 6.283 - 1.6, r0 = R * 1.08, r1 = R * (i % 2 ? 1.24 : 1.4), xm = cx + Math.cos(a) * R * 1.24, ym = cy + Math.sin(a) * R * 1.24; if ($$('h1 .paint', el).some(q => { const l = at(pg, q); return xm > l.x - 20 && xm < l.x + l.w + 20 && ym > l.y - 4 && ym < l.y + l.h * 1.04; })) continue; const pb = at(pg, $('.portrait')); if (ym > pb.y + pb.h * .6 && xm > pb.x && xm < pb.x + pb.w) continue; rays.push([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]]); }
   const beams = split(rays, 3).map((p, i) => job(pg, `rays${i}`, s.y, s.y + s.h, { x: cx, needs: [sun], order: 2, steps: p.map((q, j) => S.stroke(pg, q, { width: R * .072, c: j % 3 ? [C.yellow, C.yellowLight, C.orange] : [C.orange, C.yellow, C.redLight], body: 1.5, dry: .3, rag: .3 }, 900)) }));
   const [ra, vi] = $$('.paint', el), blue = [C.blue, C.blueLight, C.blueDeep];
-  const letters = headings(pg, [{ el: ra, colors: blue, order: 0, needs: i => i ? [sun] : [] }, { el: vi, colors: blue, order: 0, needs: i => i ? [] : [sun] }]);
+  // phones get the name as real text: it can't be clipped by the brush mask
+  const letters = innerWidth <= 820 ? [] : headings(pg, [{ el: ra, colors: blue, order: 0, needs: i => i ? [sun] : [] }, { el: vi, colors: blue, order: 0, needs: i => i ? [] : [sun] }]);
   // the portrait sits on top of both
   const b = at(pg, $('.portrait')), rect = [b.x, b.y, b.w, b.h], fade = [b.y + b.h * .70, b.y + b.h * .99], clip = [b.x - 20, b.y - 20, b.w - 40, b.h + 40], y0 = b.y, y1 = b.y + b.h;
   const base = { src: ['ravi', 'paint'], rect, mode: 1, clip, clipRag: 44 }, P = (key, paths, o, speed, needs, order = 1, n = 3) => split(paths, n).map((p, i) => job(pg, key + i, y0, y1, { x: b.x, needs, order, kind: o.mode === 2 ? 'pencil' : 'brush', steps: p.map(q => S.stroke(pg, q, { ...base, ...o }, speed)) }));
-  const line = P('p-line', scrub(b, .55, 120, .6), { mode: 2, src: ['ravi', 'pencil'], width: 150, c: ['#22222A'], alpha: .92, fade }, 9000, [sun, ...beams, letters[1], letters[2]], 0, 3);
+  const line = P('p-line', scrub(b, .55, 120, .6), { mode: 2, src: ['ravi', 'pencil'], width: 150, c: ['#22222A'], alpha: .92, fade }, 9000, [sun, ...beams, letters[1], letters[2]].filter(Boolean), 0, 3);
   const block = P('p-block', scrub(b, -.7, 96, .55), { width: 96, lod: 5, body: 1.1, dry: .22, rag: .22, fade, c: ['#8A5236'] }, 5200, line, 0, 5);
   const form = P('p-form', scrub(b, .35, 50, .56), { width: 50, lod: 2.4, body: .8, dry: .22, rag: .18, fade: [fade[0] - b.h * .03, fade[1] - b.h * .06], c: ['#B0714A'] }, 4700, block, 0, 6);
   P('p-fine', scrub({ ...b, h: b.h * .9 }, -.5, 34, .54), { width: 34, lod: 0, body: .24, dry: 0, rag: .1, fade: [fade[0] - b.h * .05, fade[1] - b.h * .09], c: ['#C98A5E'] }, 4800, form, 0, 9);
@@ -122,13 +123,13 @@ function work() {
 function story() {
   const el = $('#story'), pg = pages.story = new Paint.Painting(el, C.canvas), hs = $$('.paint', el);
   headings(pg, hs.map(h => ({ el: h, colors: [C.red, C.redLight, C.redDeep] })));
-  const rows = $$('.year', el).map(y => at(pg, y)), H = rows[0].h, w = pg.w, gap = rows.length > 1 ? rows[1].y - rows[0].y : 240, pts = [], R = gap / 2, far = Math.max(R * .55, w * .04);
+  const rows = $$('.year', el).map(y => at(pg, y)), H = rows[0].h, w = pg.w, gap = rows.length > 1 ? rows[1].y - rows[0].y : 240, pts = [], R = gap / 2, phone = w <= 820, bend = phone ? .3 : .62, far = phone ? H * .6 : Math.max(R * .55, w * .04);
   rows.forEach((r, i) => {
     const y = r.y + H / 2, dir = i % 2 ? -1 : 1, a = dir > 0 ? far + R * .4 : w - far - R * .4, b = w - a, n = Math.max(6, Math.min(24, Math.round(Math.abs(b - a) / 26))), gapX = Math.abs(b - a) / n;
     // keep the points evenly spaced, or the curve kinks where the spacing jumps
     if (!i) for (let x = -H; x < a - gapX * .5; x += gapX) pts.push([x, y]);
     for (let k = 0; k <= n; k++) { const q = k / n; pts.push([a + (b - a) * q, y + Math.sin(q * 10 + i) * H * .035 * Math.sin(q * Math.PI)]); }
-    if (i < rows.length - 1) for (let k = 1; k < 16; k++) { const t = k / 16 * Math.PI; pts.push([b + dir * Math.sin(t) * R * .62, y + R * (1 - Math.cos(t))]); }
+    if (i < rows.length - 1) for (let k = 1; k < 16; k++) { const t = k / 16 * Math.PI; pts.push([b + dir * Math.sin(t) * R * bend, y + R * (1 - Math.cos(t))]); }
     else for (let x = gapX; x < far + R + H + gapX; x += gapX) pts.push([b + dir * x, y]);
   });
   let line; const make = () => line = line || new Paint.Stroke(pg, pts, { mode: 3, width: H * 1.02, body: 1.25, dry: 0, rag: .1, pal: [C.blue, C.green, C.red, C.rose, C.violet, C.blue], c: [C.blue] });
