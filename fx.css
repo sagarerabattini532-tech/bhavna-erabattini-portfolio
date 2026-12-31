@@ -1,0 +1,115 @@
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.22;background:repeating-linear-gradient(0deg,#0000 0 2px,#8a7d6a 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#8a7d6a 2px 3px)}
+.cap h3,.tale h3,h3{font-family:"Playfair Display",serif!important;font-style:italic}
+.cap p,.info p,.tale p,body>p,li{font-family:"Cormorant Garamond",serif!important;font-size:21px!important;font-weight:500}
+.story .year{font-size:clamp(20px,3.4vw,46px)!important;line-height:1.1}
+.shot::after{content:"";position:absolute;inset:-7px;border:3px dashed #8E1B3A;outline:6px solid #e9dcc3;border-radius:6px;pointer-events:none}
+.hello{height:100svh!important;min-height:560px!important}
+.weave{height:22px;background:repeating-linear-gradient(45deg,#1C2FD0 0 8px,#FFC20E 8px 16px,#D22B66 16px 24px);clip-path:inset(0 100% 0 0);transition:clip-path 1.6s}.weave.on{clip-path:inset(0)}
+.g{columns:2 260px;column-gap:34px;padding:20px 6px}.g img,.g video{box-sizing:border-box;border:12px solid #e9dcc3;outline:3px dashed #8E1B3A;outline-offset:-8px;box-shadow:4px 8px 0 #1C2FD033;transform:rotate(-1.6deg)}.g img:nth-child(even){rotate:3deg;border-color:#c9d3e8}.g img:nth-child(3n){border-color:#efd0d8}
+
+.piece{text-align:center}.piece h3,.piece p{text-wrap:balance}
+.story .year{font-size:clamp(14px,1.9vw,28px)!important;line-height:1.15;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.tale h3 a[href*=backstage]::before{content:"🎭 "}.tale h3 a[href*=internship]::before{content:"🧵 "}.tale h3 a[href*=void]::before{content:"✂️ "}.tale h3 a[href*=unstitched]::before{content:"🔘 "}.tale h3 a[href*=feathered]::before{content:"👜 "}.tale h3 a[href*=kutch]::before{content:"🎬 "}.tale h3 a[href*=ardhanarishvara]::before{content:"🪷 "}
+.info,.flow>div{position:relative;z-index:2;background:#f3c9d3 repeating-linear-gradient(45deg,#fff0 0 5px,#fff5 5px 7px);color:#17161A;box-shadow:5px 7px 0 #0002;outline:2px dashed #5b1730;outline-offset:-10px}
+.info{padding:30px!important;border-radius:34px 6px}
+.info:nth-of-type(4n+2){background-color:#c5d5f2;border-radius:6px 44px;rotate:1deg}.info:nth-of-type(4n+3){background-color:#f8dc8c;border-radius:50px 50px 10px 10px;rotate:-1deg}.info:nth-of-type(4n){background-color:#c9e4c5;border-radius:12px 12px 60px 60px}
+#skills .info{transition:translate .3s,scale .3s}#skills .info:hover{translate:0 -10px;scale:1.03}img.info{outline-offset:-4px}
+.flow{position:relative;z-index:2;grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:40px;font:700 21px "Cormorant Garamond",serif}.flow>div{width:min(300px,90%);box-sizing:border-box;padding:18px;text-align:center;border-radius:18px;opacity:0;translate:0 -70px;transition:.7s cubic-bezier(.3,1.6,.6,1)}.flow>div b{display:block;font-size:30px}.flow>div+div::before{content:"↓";position:absolute;top:-38px;left:45%;font-size:28px}
+.flow>div:nth-of-type(even){background-color:#c5d5f2}.flow>div:nth-of-type(3n){background-color:#f8dc8c}.flow.on>div{opacity:1;translate:0}
+.atelier{position:relative;z-index:2;padding:8svh 20px;text-align:center;color:#17161A}.atelier h2{font-family:"Dela Gothic One";color:#8E1B3A;margin:0}.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px}.pick button{font:700 18px "Cormorant Garamond",serif;padding:8px 18px;border:2px dashed #8E1B3A;background:#f6ecd8;color:#17161A;cursor:pointer}.pick [aria-pressed=true]{background:#8E1B3A;color:#fff}.pick .dot{width:40px;height:40px;padding:0;border-radius:50%}.pick .dot[aria-pressed=true]{outline:4px solid #8E1B3A;outline-offset:2px}#dc{width:min(380px,92vw);touch-action:none;cursor:crosshair;background:#fff;border:12px solid #e9dcc3}
+h2+*{}body>h2{font:700 clamp(32px,6vw,48px) "Dancing Script",cursive;color:#A81C10}
+h1.painted{position:relative}h1 canvas{display:block;max-width:100%}
+.snip{position:relative;height:44px;margin:14px 0}.snip i{position:absolute;top:21px;right:0;border-top:3px dashed #8E1B3A}.snip svg{position:absolute;top:2px;width:56px;height:40px;fill:none;stroke:#8E1B3A;stroke-width:3;stroke-linecap:round}.snip g{transform-origin:30px 20px}#paint-me[hidden]{display:none!important}
+
+/* fabric patches on project and experience pages */
+.patch{--cloth:#f3c9d3;position:relative;margin:26px 0;padding:38px clamp(26px,5vw,52px);color:#17161A;border-radius:22px;
+  background:var(--cloth) repeating-linear-gradient(45deg,#fff0 0 5px,#fff6 5px 7px);box-shadow:5px 8px 0 #0002}
+.patch::before{content:"";position:absolute;inset:11px;border:2px dashed #8E1B3A;border-radius:14px;pointer-events:none}
+.patch>*{position:relative;margin:0 0 14px}.patch>:last-child{margin-bottom:0}
+.patch h3{font-size:clamp(32px,5.5vw,48px);line-height:1.2;margin-bottom:18px;color:#5b1730}
+.patch h2{font:700 clamp(34px,6vw,54px)/1.2 "Dancing Script",cursive;color:#8E1B3A}
+.patch p{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500}
+.patch li{font-size:22px!important}.patch ul{padding-left:22px}
+.patch:nth-of-type(4n+2){--cloth:#c5d5f2}.patch:nth-of-type(4n+3){--cloth:#f8dc8c}.patch:nth-of-type(4n){--cloth:#c9e4c5}
+.patch.intro{--cloth:#e9dcc3;text-align:center}
+.patch.tagline{text-align:center;font-style:italic}
+
+/* home page: centre About, Skills and Education */
+.block:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:1200px;margin-inline:auto}
+.block>h2,.block>p,.block>.flow{flex:0 0 100%;text-align:center}
+.block>h2 .paint{margin-inline:auto}
+.block>.info{flex:1 1 280px;max-width:460px;min-width:0}
+.block>img.info{align-self:center;height:auto}
+#skills>.info{flex-basis:400px;max-width:500px}
+
+/* readable labels over the blue paint */
+.piece .cap.wash,#work p.wash{-webkit-mask:none!important;mask:none!important;opacity:1!important;visibility:visible!important;position:relative;z-index:5;color:#17161A!important;background:#f8efdc;border-radius:10px;outline:2px dashed #8E1B3A;outline-offset:-6px;box-shadow:4px 6px 0 #0003}
+.piece .cap.wash{margin-top:14px;padding:16px 18px;min-height:0}
+.piece .cap p{color:#17161A!important;font-weight:700}
+#work p.wash{padding:18px 22px;max-width:min(360px,100%);box-sizing:border-box;justify-self:start;font-size:clamp(18px,1.8vw,22px)}
+
+/* caption always sits on a solid patch, above the blue paint */
+#work .piece .cap{position:relative;z-index:5;background:#f8efdc!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;padding:16px 18px;margin-top:14px;height:auto;overflow:visible}
+#work .piece .cap p{color:#17161A!important;opacity:1!important}
+
+/* phone layout */
+@media (max-width:820px){
+  .hero h1{display:flex!important;justify-content:center!important;padding:90px var(--edge) 0!important;font-size:16.5vw!important;line-height:1;height:calc(90px + 108vw)!important;white-space:nowrap}
+  .hero h1 .paint:last-child{position:static!important}
+  .portrait{top:calc(90px + 15vw)!important}
+  .sun{top:calc(90px + 30vw)!important}
+  .hero-left,.hero-right,.hero-right a{overflow-wrap:anywhere}
+
+  #work .piece{padding:10px 6px}
+  #work .piece .cap{padding:14px 14px 16px!important;min-height:0!important;margin-top:16px;text-align:center}
+  #work .piece .cap div{display:block}
+  #work .piece .cap h3{font-size:23px!important;line-height:1.25;margin:0}
+  #work .piece .cap p{font-size:18px!important;line-height:1.35;margin:6px 0 0;max-width:none}
+
+  .block{padding-left:16px!important;padding-right:16px!important}
+  .block>.info{flex:0 0 100%!important;max-width:100%!important;box-sizing:border-box;padding:24px 20px!important;rotate:0deg!important;overflow-wrap:break-word}
+  .info p,body>p,li,.patch p{font-size:18px!important;line-height:1.45}
+  .patch{box-sizing:border-box;max-width:100%;padding-left:20px!important;padding-right:20px!important;overflow-wrap:break-word}
+  .patch h3{font-size:26px!important;line-height:1.2}
+}
+
+/* phone menu and name */
+@media (max-width:820px){
+  .bar{flex-direction:column!important;align-items:stretch!important;gap:14px;padding:10px 8px!important}
+  .bar .name{align-self:center;white-space:nowrap;margin:0!important;padding:6px 14px!important;background:#fff;font-size:16px}
+  .bar nav,.bar.moved nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 14px!important;margin:0!important;padding:8px!important;background:#fff;color:#17161A;border-radius:12px;box-shadow:0 2px 8px #0002;font-size:14px}
+  .bar nav a:nth-child(n){display:inline-block!important;padding:3px 0}
+  .bar .name{color:#17161A;border-radius:12px;box-shadow:0 2px 8px #0002}
+  .hero h1{padding-top:136px!important;height:calc(136px + 108vw)!important}
+  .portrait{top:calc(136px + 15vw)!important}
+  .sun{top:calc(136px + 8vw)!important}
+}
+
+/* ===== phone layout (final overrides) ===== */
+@media (max-width:820px){
+  /* name on one line */
+  .hero h1{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:0;font-size:min(15vw,96px)!important;letter-spacing:-.02em;white-space:nowrap}
+  .hero h1 .paint,.hero h1 .paint:last-child{position:static!important;flex:0 0 auto;display:block}
+  /* menu: name on top, links in a tidy grid */
+  .bar{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:10px 12px!important;left:0;right:0;box-sizing:border-box}
+  .bar .name,.bar.moved .name{margin:0!important;padding:6px 14px!important;background:#fff;color:#17161A;border-radius:10px}
+  .bar nav,.bar.moved nav{display:grid!important;grid-template-columns:repeat(4,auto);justify-content:space-evenly;width:100%;box-sizing:border-box;gap:4px 6px!important;font-size:14px}
+  .bar nav a:nth-child(n){white-space:nowrap;text-align:center;padding:4px 2px}
+  /* project captions */
+  #work .piece .cap{display:block;width:100%;box-sizing:border-box;min-height:0;text-align:center;padding:14px 12px}
+  #work .piece .cap div{display:block}
+  #work .piece .cap h3{font-size:24px}
+  #work .piece .cap p{font-size:18px!important;line-height:1.35;max-width:none;margin:6px 0 0;overflow-wrap:break-word}
+}
+
+/* text cards styled like the Skills cards */
+.patch{background:var(--cloth) repeating-linear-gradient(45deg,#fff0 0 5px,#fff5 5px 7px);box-shadow:5px 7px 0 #0002;outline:2px dashed #5b1730;outline-offset:-10px;border-radius:34px 6px}
+.patch::before{display:none}
+.patch:nth-of-type(4n+2){border-radius:6px 44px;rotate:1deg}.patch:nth-of-type(4n+3){border-radius:50px 50px 10px 10px;rotate:-1deg}.patch:nth-of-type(4n){border-radius:12px 12px 60px 60px}
+.patch h3{font-size:32px;color:#17161A}
+
+/* project captions: title and line centred, patch level with the picture frame */
+#work .piece .cap{margin:14px -7px 0!important;padding:18px 16px;text-align:center}
+#work .piece .cap div{display:block;text-align:center}
+#work .piece .cap h3,#work .piece .cap p{text-align:center;margin-left:auto;margin-right:auto}
+#work .piece .cap p{max-width:44ch;margin-top:8px}
